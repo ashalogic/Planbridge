@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360" role="img" aria-label="A miniature teal bridge connecting two devices">
+ <g stroke="#0e3f3d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+ <path d="M74 239 265 165 422 237 236 319Z" fill="#0e4a48" stroke="none"/>
+ <path d="M59 213 251 139 404 209 215 287Z" fill="#fff"/>
+ <path d="M59 213v20l156 76v-22Z" fill="#d8f2ed"/>
+ <path d="M215 287l189-78v20l-189 80Z" fill="#36c3b0"/>
+ <path d="M108 195 237 145l105 49-129 52Z" fill="#d8f2ed"/>
+ <path d="M142 201v-52c0-55 44-88 99-63 35 16 54 42 54 79v33l-19 8v-35c0-28-14-49-39-61-39-18-75 0-75 45v53Z" fill="#36c3b0"/>
+ <path d="M162 155c0-45 36-63 75-45 25 12 39 33 39 61v35l-19-9v-29c0-19-12-36-30-44-25-12-46 0-46 30v46l-19 8Z" fill="#fff"/>
+ <path d="M104 196 161 173l114 53-57 24Z" fill="#fff"/>
+ <path d="M104 196v13l114 54v-13Z" fill="#d8f2ed"/>
+ <path d="M218 250l57-24v13l-57 24Z" fill="#36c3b0"/>
+ <path d="M126 202l18-7m-6 13 18-7m-6 13 18-7m-6 13 18-7m-6 13 18-7m-6 13 18-7" fill="none" stroke="#7fd8ca"/>
+ <path d="M72 251l37 18m10 5 10 5" stroke="#fff" fill="none"/>
+ <path d="M310 259l22-9" fill="none" stroke="#0e4a48" stroke-width="9"/>
+ <circle cx="352" cy="240" r="5" fill="#fff"/>
+ <path d="M77 106l62-24 47 21-62 26Z" fill="#0e4a48" stroke="none" transform="translate(9 9)"/>
+ <path d="M77 106l62-24 47 21-62 26Z" fill="#fff"/>
+ <path d="M77 106v8l47 23v-8Z" fill="#d8f2ed"/>
+ <path d="M124 129l62-26v8l-62 26Z" fill="#36c3b0"/>
+ <path d="m118 104 8 4 17-11" fill="none" stroke="#299c96" stroke-width="4"/>
+ <path d="M324 111l56-22 44 20-56 24Z" fill="#0e4a48" stroke="none" transform="translate(9 9)"/>
+ <path d="M324 111l56-22 44 20-56 24Z" fill="#fff"/>
+ <path d="M324 111v8l44 22v-8Z" fill="#d8f2ed"/>
+ <path d="M368 133l56-24v8l-56 24Z" fill="#36c3b0"/>
+ <path d="m359 109 10 5 19-9" fill="none" stroke="#299c96" stroke-width="4"/>
+ </g>
+ <g fill="#0e4a48"><path d="m205 56 3 10 10 3-10 3-3 10-3-10-10-3 10-3Z"/><path d="m300 56 2 6 6 2-6 2-2 6-2-6-6-2 6-2Z"/><path d="m430 164 3 8 8 3-8 3-3 8-3-8-8-3 8-3Z"/></g>
+</svg>

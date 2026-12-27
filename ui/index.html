@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PlanBridge</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <main class="panel">
+    <header>
+      <div class="brand"><img src="mark.svg" alt="" width="24" height="24"><h1>PlanBridge</h1></div>
+      <button id="close" class="icon close" aria-label="Hide window" title="Hide window">×</button>
+    </header>
+    <section id="welcome" class="welcome">
+      <img class="illustration" src="bridge.svg" alt="" width="134" height="100">
+      <h2>Connect your AI.</h2>
+      <p>Use your ChatGPT plan in local apps.<br>No additional API key needed.</p>
+      <button id="sign-in" class="primary">Continue with ChatGPT <span aria-hidden="true">↗</span></button>
+    </section>
+    <section id="connected" class="connected" hidden>
+      <div class="account">
+        <div class="status-icon"><img src="mark.svg" alt="" width="20" height="20"></div>
+        <div class="account-text"><strong id="account">ChatGPT account</strong><small id="status">Gateway ready</small></div>
+        <button id="sign-out" class="subtle">Sign out</button>
+      </div>
+      <label for="base-url">Base URL</label>
+      <div class="field"><input id="base-url" readonly value="http://127.0.0.1:8787/v1"><button class="icon copy" data-copy="base-url" aria-label="Copy base URL" title="Copy base URL"><img src="copy.svg" alt=""></button></div>
+      <label for="api-key">Local API key</label>
+      <div class="field"><input id="api-key" readonly type="password"><button id="reveal" class="icon" aria-label="Show local key" title="Show local key"><img src="eye.svg" alt=""></button><button class="icon copy" data-copy="api-key" aria-label="Copy local key" title="Copy local key"><img src="copy.svg" alt=""></button></div>
+      <div class="gateway-controls"><button id="rotate" class="subtle">Regenerate key</button><button id="toggle" class="subtle">Stop gateway</button></div>
+    </section>
+    <div id="feedback" role="status" aria-live="polite"></div>
+    <footer><span><span id="dot" class="dot"></span><span id="footer-status">Not connected</span></span><button id="usage" class="subtle" hidden>Usage ↗</button><span id="version">v0.1.0</span></footer>
+  </main>
+</body>
+</html>
