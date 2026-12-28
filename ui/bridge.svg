@@ -18,12 +18,12 @@
  <path d="M77 106l62-24 47 21-62 26Z" fill="#fff"/>
  <path d="M77 106v8l47 23v-8Z" fill="#d8f2ed"/>
  <path d="M124 129l62-26v8l-62 26Z" fill="#36c3b0"/>
- <path d="m118 104 8 4 17-11" fill="none" stroke="#299c96" stroke-width="4"/>
+ <path d="M117 103l9 4m6-4 9-5" fill="none" stroke="#299c96" stroke-width="4"/>
  <path d="M324 111l56-22 44 20-56 24Z" fill="#0e4a48" stroke="none" transform="translate(9 9)"/>
  <path d="M324 111l56-22 44 20-56 24Z" fill="#fff"/>
  <path d="M324 111v8l44 22v-8Z" fill="#d8f2ed"/>
  <path d="M368 133l56-24v8l-56 24Z" fill="#36c3b0"/>
- <path d="m359 109 10 5 19-9" fill="none" stroke="#299c96" stroke-width="4"/>
+ <path d="M353 110l12 5 21-10" fill="none" stroke="#299c96" stroke-width="4"/>
  </g>
  <g fill="#0e4a48"><path d="m205 56 3 10 10 3-10 3-3 10-3-10-10-3 10-3Z"/><path d="m300 56 2 6 6 2-6 2-2 6-2-6-6-2 6-2Z"/><path d="m430 164 3 8 8 3-8 3-3 8-3-8-8-3 8-3Z"/></g>
 </svg>

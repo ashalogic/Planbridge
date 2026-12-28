@@ -65,7 +65,7 @@
     $("reveal").setAttribute("aria-label", title);
   };
   for (const button of document.querySelectorAll("[data-copy]")) {
-    button.onclick = () => action("copy_value", { kind: button.dataset.copy }, "Copied to clipboard.");
+    button.onclick = () => action("copy_value", { kind: button.dataset.copy }, button.dataset.copy === "base-url" ? "Base URL copied" : "Local key copied");
   }
   refresh();
   setInterval(refresh, 1200);

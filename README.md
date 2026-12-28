@@ -15,9 +15,9 @@
   <a href="https://v2.tauri.app/"><img src="https://img.shields.io/badge/Tauri-v2-24C8D8" alt="Tauri v2"></a>
 </p>
 
-PlanBridge is an open-source Tauri tray app that connects compatible local tools to an eligible ChatGPT plan. Sign in with ChatGPT to get a loopback API endpoint and local access key for the Responses API and basic Chat Completions.
+PlanBridge runs in your menu bar or system tray. Sign in with ChatGPT once, then use an eligible plan in local apps that support a custom OpenAI base URL. PlanBridge forwards requests to OpenAI using the Responses API or basic Chat Completions.
 
-[Project page source](docs/index.html) · [MIT License](LICENSE)
+[Website](https://ashalogic.github.io/Planbridge/) · [Usage](#usage) · [n8n](#use-with-n8n) · [Report an issue](https://github.com/ashalogic/Planbridge/issues/new) · [MIT License](LICENSE)
 
 ## Run from source
 
@@ -34,27 +34,19 @@ npm run dev
 2. Select **Continue with ChatGPT** and approve plan usage in your browser.
 3. In a compatible tool on the same computer, set the API base URL to `http://127.0.0.1:8787/v1` and paste the local key from PlanBridge into the tool’s API key field.
 
-The preview supports model discovery, the Responses API, and basic Chat Completions. Use a model returned by `GET /v1/models`. Requests are subject to your ChatGPT plan’s eligibility and usage limits. Keep the local key private and the gateway on your computer.
+Keep your local key private. Any app with access to it can use your plan while the gateway is running.
 
-### Example workflow with n8n
+### Use with n8n
 
-Use the HTTP Request node in a self-hosted n8n workflow running on the same machine and able to reach PlanBridge’s loopback listener. For example, summarize text from a previous node before saving it to a file or database.
+<p align="center"><img src="docs/assets/workflow.svg" width="248" alt="A local key connects a workflow trigger to a model response"></p>
 
-1. Create a **Header Auth** credential with name `Authorization` and value `Bearer YOUR_PLANBRIDGE_LOCAL_KEY`. Use that credential for both requests.
-2. Send `GET http://127.0.0.1:8787/v1/models` and choose a model ID from `data`.
-3. Send `POST http://127.0.0.1:8787/v1/responses` with the following JSON body. Replace the model ID and map your workflow’s text into `input`.
+1. In local n8n, create an **OpenAI** credential. Paste PlanBridge’s **Local API key** into **API Key** and set **Base URL** to `http://127.0.0.1:8787/v1`.
+2. Add the official [OpenAI node](https://docs.n8n.io/integrations/builtin/app-nodes/n8n-nodes-langchain.openai/text-operations/), choose **Generate a Model Response**, select your credential and a listed model, and turn **Store** off.
+3. Try a prompt like “Summarize these meeting notes in three bullets” and pass in the notes from the previous node.
 
-```json
-{
-  "model": "MODEL_ID_FROM_STEP_2",
-  "input": "Summarize this sample text in three bullets.",
-  "stream": false
-}
-```
+Run n8n directly on the same computer. In n8n Cloud or an isolated Docker container, `127.0.0.1` points to the worker itself.
 
-[HTTP Request node documentation](https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.httprequest/)
-
-The same HTTP pattern can be used from a local **Node-RED** flow or a **Python** or **Node.js** script. These are HTTP recipes for the preview. Cloud workers and isolated containers have their own loopback interface.
+Local Node-RED flows and Python or Node.js scripts can use the same URL and key.
 
 ## Development
 
