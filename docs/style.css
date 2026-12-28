@@ -1,0 +1,103 @@
+:root {
+  --ink: #0c3432;
+  --accent: #006f62;
+  --line: #cddfd9;
+  background: #f6faf8;
+  color: var(--ink);
+  font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+* { box-sizing: border-box }
+body, ol, h1, h2, h3 { margin: 0 }
+.wrap { width: min(1120px, 89%); margin: auto }
+header, footer, nav, .brand, .actions {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  flex-wrap: wrap;
+}
+header, footer { justify-content: space-between; padding: 24px 0; font-size: 15px }
+header { border-bottom: 1px solid var(--line) }
+.brand { gap: 10px; font-size: 22px; letter-spacing: -.05em }
+a { color: var(--accent); font-weight: 600; text-underline-offset: 4px }
+header a, .actions a { text-decoration: none; color: var(--ink) }
+a:hover { text-decoration: underline }
+:focus-visible { outline: 3px solid #ec8c36; outline-offset: 4px }
+.hero, .split { display: grid; padding: clamp(56px, 7vw, 100px) 0 }
+.hero { grid-template-columns: 52% 48%; align-items: center }
+small { color: var(--accent); font: bold 12px/1.6 ui-monospace, monospace; letter-spacing: .12em; text-transform: uppercase }
+h1, h2 { margin: 16px 0 22px; letter-spacing: -.06em; line-height: 1.04; text-wrap: balance }
+h1 { font-size: clamp(48px, 5.85vw, 74px) }
+em { color: var(--accent); font-style: normal; white-space: nowrap }
+h2 { font-size: clamp(36px, 3.6vw, 48px) }
+h3 { font-size: 21px; line-height: 1.35; letter-spacing: -.03em }
+p, ul, footer { color: #435f5b }
+p { margin: 10px 0 16px }
+strong { color: var(--ink) }
+.hero p { max-width: 48ch; font-size: 19px }
+.actions { margin-top: 30px }
+.actions .primary { padding: 13px 22px; background: var(--ink); color: white; border-radius: 9px }
+.primary:hover { background: var(--accent); text-decoration: none }
+img { width: 100%; height: auto; filter: brightness(1.09); mix-blend-mode: multiply }
+.split { grid-template-columns: 36% 56%; gap: 8% }
+.split > * { min-width: 0 }
+#run { background: #e4f4ef }
+ol { padding: 0; list-style: none; counter-reset: step }
+ol > li { position: relative; padding-left: 50px; counter-increment: step }
+ol > li + li { margin-top: 34px }
+ol > li::before {
+  content: counter(step);
+  position: absolute;
+  left: 0;
+  top: -2px;
+  border-radius: 50%;
+  background: var(--ink);
+  color: white;
+  width: 32px;
+  text-align: center;
+  font: 600 15px/32px ui-monospace, monospace;
+}
+.snippet {
+  background: #0d3534;
+  color: #d3fff2;
+  border-radius: 10px;
+  padding: 16px;
+  display: flex;
+  flex-direction: row-reverse;
+  justify-content: space-between;
+  align-items: start;
+  gap: 10px;
+}
+code { font: 14px/1.65 ui-monospace, monospace; white-space: pre-wrap; overflow-wrap: anywhere }
+button {
+  background: transparent;
+  color: white;
+  border: 1px solid #638784;
+  padding: 6px 9px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+button:hover { background: var(--accent) }
+.notice { padding: 14px 18px; border-left: 3px solid var(--accent); background: #e4f4ef }
+ul { padding-left: 20px }
+#faq, footer, details + details { border-top: 1px solid var(--line) }
+summary { font-size: 18px; font-weight: 600; cursor: pointer; padding: 16px 0 }
+summary::marker { color: var(--accent) }
+@media (max-width: 850px) {
+  .hero, .split { grid-template-columns: 100%; gap: 32px }
+  img { max-width: 380px; justify-self: center }
+  #n8n img { display: none }
+  h1 { max-width: 15ch }
+  header, nav, footer, .actions { gap: 16px }
+}
+@media (max-width: 560px) {
+  header { padding: 16px 0 }
+  nav { width: 100%; justify-content: space-between; font-size: 14px; gap: 8px }
+  .hero, .split { padding: 40px 0 }
+  .hero p { font-size: 17px }
+  .actions { font-size: 14px }
+  .primary { padding: 12px 15px }
+  ol > li { padding: 0 }
+  h3 { padding-left: 40px; font-size: 19px }
+  .snippet { flex-direction: column-reverse; align-items: stretch }
+  button { align-self: end; padding: 9px 16px }
+}

@@ -3,138 +3,161 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="PlanBridge is an open-source local ChatGPT plan gateway for desktop tools and self-hosted automation such as n8n.">
-  <meta name="theme-color" content="#f5faf8">
+  <title>PlanBridge · Connect your ChatGPT plan to n8n</title>
+  <meta name="description" content="Set up PlanBridge, a local gateway for self-hosted n8n, desktop apps and scripts. Try a meeting notes workflow with the official OpenAI node.">
+  <meta name="theme-color" content="#f6faf8">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="PlanBridge · Local ChatGPT Plan Gateway">
-  <meta property="og:description" content="Connect desktop tools and self-hosted workflows to your eligible ChatGPT plan with an open-source Tauri tray app.">
-  <title>PlanBridge · Local ChatGPT Plan Gateway</title>
-  <style>
-    :root {
-      color-scheme: light;
-      --background: #f5faf8;
-      --ink: #14332f;
-      --muted: #45635d;
-      --accent: #075c51;
-      --line: #cddfd9;
-    }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      background: var(--background);
-      color: var(--ink);
-      font: 1rem/1.6 system-ui, sans-serif;
-    }
-    a { color: var(--accent); text-underline-offset: .2em; }
-    a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
-    .wrap { width: min(100% - 3rem, 68rem); margin-inline: auto; }
-    header, footer {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: .5rem 1.5rem;
-      padding-block: 1.25rem;
-    }
-    header { border-bottom: 1px solid var(--line); }
-    header strong { font-size: 1.125rem; }
-    .hero {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) minmax(0, .9fr);
-      align-items: center;
-      gap: clamp(2rem, 6vw, 5rem);
-      padding-block: clamp(3rem, 8vw, 6rem);
-    }
-    h1, h2 { margin: 0; line-height: 1.1; letter-spacing: -.045em; }
-    h1 { font-size: clamp(2.6rem, 5.3vw, 4.65rem); }
-    h2 { font-size: clamp(1.7rem, 4vw, 2.45rem); }
-    p { margin: .85rem 0 0; }
-    .hero p { color: var(--muted); font-size: 1.125rem; max-width: 39ch; }
-    .hero img {
-      display: block;
-      width: 100%;
-      height: auto;
-      border: 1px solid var(--line);
-      border-radius: 1.25rem;
-    }
-    .button {
-      display: inline-block;
-      margin-top: 1.5rem;
-      padding: .65rem 1rem;
-      background: var(--accent);
-      color: white;
-      border-radius: .55rem;
-      font-weight: 650;
-      text-decoration: none;
-    }
-    .button:hover { background: #09483f; }
-    .setup {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-      gap: clamp(2rem, 6vw, 5rem);
-      padding-block: 2.5rem;
-      border-top: 1px solid var(--line);
-    }
-    ol { margin: 1rem 0 0; padding-left: 1.5rem; }
-    li + li { margin-top: .5rem; }
-    code { overflow-wrap: anywhere; }
-    pre {
-      margin: 1rem 0 0;
-      padding: .9rem 1.1rem;
-      background: #e6f0ed;
-      border: 1px solid var(--line);
-      border-radius: .55rem;
-      white-space: pre-wrap;
-    }
-    .compatibility { color: var(--muted); margin: 0 0 2.5rem; max-width: 68ch; }
-    footer { border-top: 1px solid var(--line); color: var(--muted); font-size: .9rem; }
-    @media (max-width: 46rem) {
-      .hero, .setup { grid-template-columns: minmax(0, 1fr); }
-      .hero img { max-width: 30rem; }
-    }
-  </style>
+  <meta property="og:title" content="PlanBridge · Connect your ChatGPT plan to n8n">
+  <meta property="og:description" content="Use an eligible ChatGPT plan with local workflows and desktop tools through an open-source gateway.">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <div class="wrap">
-    <header>
-      <strong>PlanBridge</strong>
-      <a href="https://github.com/ashalogic/Planbridge">View on GitHub</a>
-    </header>
-    <main>
-      <section class="hero" aria-labelledby="headline">
-        <div>
-          <h1 id="headline">Use your ChatGPT plan with local tools.</h1>
-          <p>Sign in once from your desktop tray. Copy the local URL and key into compatible apps to send requests to OpenAI through your eligible plan.</p>
-          <a class="button" href="#run">Run from source</a>
+  <header class="wrap">
+    <a class="brand" href="#top">
+      <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true">
+        <rect width="34" height="34" rx="9" fill="#073f3b"/>
+        <path d="M6 24V12h22v12h-4a7 7 0 0 0-14 0Z" fill="#69e1c8"/>
+        <path d="M6 9h22" stroke="white" stroke-width="2"/>
+      </svg>PlanBridge
+    </a>
+    <nav>
+      <a href="#run">Setup</a>
+      <a href="#n8n">n8n guide</a>
+      <a href="#faq">FAQ</a>
+      <a href="https://github.com/ashalogic/Planbridge">GitHub ↗</a>
+    </nav>
+  </header>
+  <main id="top">
+    <section class="wrap hero">
+      <div>
+        <small>Open-source desktop gateway</small>
+        <h1>Use your ChatGPT plan <em>in n8n.</em></h1>
+        <p>Sign in once with an eligible ChatGPT account. PlanBridge gives your local workflows, apps and scripts a base URL and key to send requests to OpenAI.</p>
+        <div class="actions">
+          <a class="primary" href="#run">Get started ↓</a>
+          <a href="#n8n">Try the n8n workflow →</a>
         </div>
-        <img src="assets/planbridge.svg" width="480" height="360"
-             alt="White and teal bridge with an access key and a terminal window">
-      </section>
-
-      <div class="setup">
-        <section id="run" aria-labelledby="run-title">
-          <h2 id="run-title">Run from source</h2>
-          <p>Clone the <a href="https://github.com/ashalogic/Planbridge">GitHub repository</a> and install the <a href="https://v2.tauri.app/start/prerequisites/">Tauri prerequisites</a>. From the repository root, run:</p>
-          <pre><code>npm ci
-npm run dev</code></pre>
-        </section>
-
-        <section aria-labelledby="connect-title">
-          <h2 id="connect-title">Connect a tool</h2>
-          <ol>
-            <li>Open PlanBridge from your tray and select <strong>Continue with ChatGPT</strong>.</li>
-            <li>Approve plan usage in your browser.</li>
-            <li>Set your tool’s API base URL to <code>http://127.0.0.1:8787/v1</code> and paste the local key from PlanBridge.</li>
-          </ol>
-        </section>
       </div>
-      <p class="compatibility">Using n8n on this computer? <a href="https://github.com/ashalogic/Planbridge#use-with-n8n">Connect the official OpenAI node</a> with your PlanBridge key.</p>
-      <p class="compatibility">The preview supports model discovery, the Responses API, and basic Chat Completions. Keep the gateway on your computer and the local key private.</p>
-    </main>
-    <footer>
-      <span>Independent open-source preview</span>
-      <a href="https://github.com/ashalogic/Planbridge/blob/main/LICENSE">MIT License</a>
-    </footer>
-  </div>
+      <img src="assets/planbridge.svg" width="480" height="360" alt="A bridge linking a key to a terminal window">
+    </section>
+
+    <section id="run">
+      <div class="wrap split">
+        <div>
+          <small>Quick start</small>
+          <h2>Start the gateway</h2>
+          <p>Run PlanBridge and n8n directly on the same computer. Keep PlanBridge running whenever a workflow needs it.</p>
+          <a href="https://github.com/ashalogic/Planbridge/releases">Check GitHub releases ↗</a>
+        </div>
+        <ol>
+          <li>
+            <h3>Run from source</h3>
+            <p>Install Node.js 22, stable Rust and the <a href="https://v2.tauri.app/start/prerequisites/">Tauri prerequisites</a>. Then open a terminal and run the commands below.</p>
+            <div class="snippet"><button hidden>Copy</button><code>git clone https://github.com/ashalogic/Planbridge.git
+cd Planbridge
+npm ci
+npm run dev</code></div>
+          </li>
+          <li>
+            <h3>Sign in with ChatGPT</h3>
+            <p>Open PlanBridge in your menu bar or system tray. Select <strong>Continue with ChatGPT</strong> and approve access in your browser.</p>
+          </li>
+          <li>
+            <h3>Copy your connection details</h3>
+            <p>Once you see <strong>Gateway ready</strong>, copy the <strong>Local API key</strong> from PlanBridge. Use this base URL in your client.</p>
+            <div class="snippet"><button hidden>Copy</button><code>http://127.0.0.1:8787/v1</code></div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="wrap split" id="n8n">
+      <div>
+        <small>n8n workflow</small>
+        <h2>Turn meeting notes into action items</h2>
+        <p>Test the connection with sample notes, then use a field from your own workflow.</p>
+        <img src="assets/workflow.svg" loading="lazy" alt="A workflow trigger connects to a model using a local key">
+      </div>
+      <ol>
+        <li>
+          <h3>Save an OpenAI credential</h3>
+          <p>In self-hosted n8n, create an <strong>OpenAI</strong> credential named PlanBridge. Paste the local key into <strong>API Key</strong> and the <a href="#run">gateway URL</a> into <strong>Base URL</strong>. Leave Organization ID blank.</p>
+        </li>
+        <li>
+          <h3>Connect three nodes</h3>
+          <p><strong>Manual Trigger → Edit Fields (Set) → OpenAI</strong></p>
+          <p>In Edit Fields, create a string called <code>notes</code> and paste this sample.</p>
+          <div class="snippet"><button hidden>Copy</button><code>Maya will send the proposal by Friday. Sam will book the demo room. Pricing stays the same.</code></div>
+        </li>
+        <li>
+          <h3>Configure the OpenAI node</h3>
+          <p>Choose the PlanBridge credential, then select <strong>Text → Generate a Model Response</strong> and a model from the list.</p>
+          <p class="notice"><strong>Under Options, turn Store off.</strong> PlanBridge rejects requests that enable response storage. Leave other optional fields unset.</p>
+          <p>Add a <strong>Text</strong> message with the <strong>User</strong> role. Switch the prompt to <strong>Expression</strong> and paste the following.</p>
+          <div class="snippet"><button hidden>Copy</button><code>Extract one bullet per task. Include the owner and deadline. Use "unspecified" for missing deadlines. Skip decisions without a task.
+
+&#123;&#123; $json.notes }}</code></div>
+        </li>
+        <li>
+          <h3>Execute the workflow</h3>
+          <p>Select <strong>Execute workflow</strong>. Check the OpenAI output for two tasks like these.</p>
+          <ul>
+            <li>Maya — Send the proposal — Friday</li>
+            <li>Sam — Book the demo room — unspecified</li>
+          </ul>
+        </li>
+      </ol>
+    </section>
+
+    <section class="wrap split" id="faq">
+      <div>
+        <small>FAQ</small>
+        <h2>Using PlanBridge</h2>
+        <a href="https://github.com/ashalogic/Planbridge#troubleshooting">Troubleshooting guide ↗</a>
+      </div>
+      <div>
+        <details>
+          <summary>Can I use n8n Cloud or Docker?</summary>
+          <p>The gateway listens only on 127.0.0.1. In n8n Cloud or an isolated container, that address points to the worker itself. Run n8n directly on the host computer for this setup.</p>
+        </details>
+        <details>
+          <summary>Where does my data go?</summary>
+          <p>PlanBridge runs locally and forwards prompts and workflow data to OpenAI for processing. An internet connection is required.</p>
+        </details>
+        <details>
+          <summary>How do I protect my local key?</summary>
+          <p>Anyone with the key and access to the gateway can use your plan. Keep it in n8n credentials. If exposed, select <strong>Regenerate key</strong> in PlanBridge and update each connected tool.</p>
+        </details>
+        <details>
+          <summary>Which other tools can connect?</summary>
+          <p>Local clients that accept a custom OpenAI base URL and key can use model discovery, the Responses API and basic Chat Completions. See the <a href="https://github.com/ashalogic/Planbridge#api">API guide</a> for supported options and a connection test.</p>
+        </details>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap">
+    <span>PlanBridge · Independent open-source preview</span>
+    <a href="https://github.com/ashalogic/Planbridge/blob/main/LICENSE">MIT License</a>
+  </footer>
+  <script>
+    for (const button of document.querySelectorAll('.snippet button')) {
+      if (!navigator.clipboard) break;
+      button.hidden = false;
+      button.setAttribute('aria-live', 'polite');
+      const code = button.nextElementSibling;
+      let timer;
+      button.onclick = async () => {
+        try {
+          await navigator.clipboard.writeText(code.textContent);
+          button.textContent = 'Copied';
+        } catch {
+          window.getSelection().selectAllChildren(code);
+          button.textContent = 'Selected';
+        }
+        clearTimeout(timer);
+        timer = setTimeout(() => button.textContent = 'Copy', 2000);
+      };
+    }
+  </script>
 </body>
 </html>
