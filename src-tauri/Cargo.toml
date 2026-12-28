@@ -9,7 +9,7 @@ license = "MIT"
 tauri-build = { version = "2", features = [] }
 
 [dependencies]
-tauri = { version = "2", features = ["tray-icon", "image-png"] }
+tauri = { version = "2.13", features = ["tray-icon", "image-png"] }
 tauri-plugin-single-instance = "2"
 axum = "0.8"
 tokio = { version = "1", features = ["full"] }

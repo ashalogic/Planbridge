@@ -128,7 +128,10 @@ async fn copy_value(core: tauri::State<'_,Arc<Core>>,kind:String)->Result<()> {
 #[tauri::command]
 fn hide_panel(app:tauri::AppHandle)->Result<()> { app.get_webview_window("main").ok_or("Panel unavailable.")?.hide().map_err(|_|"Cannot hide panel.".into()) }
 #[tauri::command]
-fn open_usage()->Result<()> { webbrowser::open("https://chatgpt.com/settings/usage").map_err(|_|"Cannot open usage settings.".into())?; Ok(()) }
+fn open_usage() -> Result<()> {
+    webbrowser::open("https://chatgpt.com/settings/usage")
+        .map_err(|_| String::from("Cannot open usage settings."))
+}
 
 fn show_panel(app: &tauri::AppHandle, point: Option<(f64,f64)>) {
     if let Some(window)=app.get_webview_window("main") {
@@ -165,7 +168,7 @@ fn main(){
             let tray=tauri::image::Image::from_bytes(include_bytes!("../icons/tray.png"))?;
             TrayIconBuilder::with_id("planbridge")
                 .tooltip("PlanBridge")
-                .icon(tray).icon_as_template(true)
+                .icon_templated(tray)
                 .menu(&menu).show_menu_on_left_click(cfg!(target_os="linux"))
                 .on_menu_event(|app,event| match event.id.as_ref() {"open"=>show_panel(app,None),"quit"=>app.exit(0),_=>{}})
                 .on_tray_icon_event(|tray,event|{
