@@ -153,9 +153,33 @@ fn show_panel(app: &tauri::AppHandle, point: Option<(f64,f64)>) {
         let _=window.show();let _=window.set_focus();
     }
 }
+#[tauri::command]
+async fn check_update(app: tauri::AppHandle) -> Result<Option<String>> {
+    use tauri_plugin_updater::UpdaterExt;
+    let updater = app.updater_builder()
+        .timeout(std::time::Duration::from_secs(20))
+        .build().map_err(|_| "Update configuration unavailable.")?;
+    let update = updater.check().await.map_err(|_| "Cannot check releases. Try again later.")?;
+    Ok(update.map(|release| release.version))
+}
+
+#[tauri::command]
+async fn install_update(app: tauri::AppHandle, version: String) -> Result<()> {
+    use tauri_plugin_updater::UpdaterExt;
+    let updater = app.updater().map_err(|_| "Update configuration unavailable.")?;
+    let release = updater.check().await
+        .map_err(|_| "Cannot reach GitHub Releases.")?
+        .filter(|release| release.version == version)
+        .ok_or("Release changed. Check again.")?;
+    release.download_and_install(|_, _| {}, || {}).await
+        .map_err(|_| "Update failed. Check your connection and installation permissions.")?;
+    app.restart()
+}
+
 fn main(){
     tauri::Builder::default()
         .plugin(tauri_plugin_single_instance::init(|app,_,_|show_panel(app,None)))
+        .plugin(tauri_plugin_updater::Builder::new().build())
         .setup(|app|{
             #[cfg(target_os="macos")]
             {let _=app.set_activation_policy(tauri::ActivationPolicy::Accessory);}
@@ -193,7 +217,7 @@ fn main(){
                 _=>{}
             }
         })
-        .invoke_handler(tauri::generate_handler![status,sign_in,sign_out,rotate_key,start_gateway,stop_gateway,copy_value,hide_panel,open_usage])
+        .invoke_handler(tauri::generate_handler![status,sign_in,sign_out,rotate_key,start_gateway,stop_gateway,copy_value,hide_panel,open_usage,check_update,install_update])
         .run(tauri::generate_context!())
         .expect("PlanBridge failed to launch; check the OS credential vault and system dependencies.");
 }

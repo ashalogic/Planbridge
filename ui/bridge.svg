@@ -1,29 +1,36 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360" role="img" aria-label="A miniature teal bridge connecting two devices">
- <g stroke="#0e3f3d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
- <path d="M74 239 265 165 422 237 236 319Z" fill="#0e4a48" stroke="none"/>
- <path d="M59 213 251 139 404 209 215 287Z" fill="#fff"/>
- <path d="M59 213v20l156 76v-22Z" fill="#d8f2ed"/>
- <path d="M215 287l189-78v20l-189 80Z" fill="#36c3b0"/>
- <path d="M108 195 237 145l105 49-129 52Z" fill="#d8f2ed"/>
- <path d="M142 201v-52c0-55 44-88 99-63 35 16 54 42 54 79v33l-19 8v-35c0-28-14-49-39-61-39-18-75 0-75 45v53Z" fill="#36c3b0"/>
- <path d="M162 155c0-45 36-63 75-45 25 12 39 33 39 61v35l-19-9v-29c0-19-12-36-30-44-25-12-46 0-46 30v46l-19 8Z" fill="#fff"/>
- <path d="M104 196 161 173l114 53-57 24Z" fill="#fff"/>
- <path d="M104 196v13l114 54v-13Z" fill="#d8f2ed"/>
- <path d="M218 250l57-24v13l-57 24Z" fill="#36c3b0"/>
- <path d="M126 202l18-7m-6 13 18-7m-6 13 18-7m-6 13 18-7m-6 13 18-7m-6 13 18-7" fill="none" stroke="#7fd8ca"/>
- <path d="M72 251l37 18m10 5 10 5" stroke="#fff" fill="none"/>
- <path d="M310 259l22-9" fill="none" stroke="#0e4a48" stroke-width="9"/>
- <circle cx="352" cy="240" r="5" fill="#fff"/>
- <path d="M77 106l62-24 47 21-62 26Z" fill="#0e4a48" stroke="none" transform="translate(9 9)"/>
- <path d="M77 106l62-24 47 21-62 26Z" fill="#fff"/>
- <path d="M77 106v8l47 23v-8Z" fill="#d8f2ed"/>
- <path d="M124 129l62-26v8l-62 26Z" fill="#36c3b0"/>
- <path d="M117 103l9 4m6-4 9-5" fill="none" stroke="#299c96" stroke-width="4"/>
- <path d="M324 111l56-22 44 20-56 24Z" fill="#0e4a48" stroke="none" transform="translate(9 9)"/>
- <path d="M324 111l56-22 44 20-56 24Z" fill="#fff"/>
- <path d="M324 111v8l44 22v-8Z" fill="#d8f2ed"/>
- <path d="M368 133l56-24v8l-56 24Z" fill="#36c3b0"/>
- <path d="M353 110l12 5 21-10" fill="none" stroke="#299c96" stroke-width="4"/>
- </g>
- <g fill="#0e4a48"><path d="m205 56 3 10 10 3-10 3-3 10-3-10-10-3 10-3Z"/><path d="m300 56 2 6 6 2-6 2-2 6-2-6-6-2 6-2Z"/><path d="m430 164 3 8 8 3-8 3-3 8-3-8-8-3 8-3Z"/></g>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360" role="img" aria-label="A developer connecting two apps with a lightning bolt">
+  <defs>
+    <pattern id="pb-dots" width="11" height="11" patternUnits="userSpaceOnUse">
+      <circle cx="4" cy="4" r="1.8" fill="#1f1c4d"/>
+    </pattern>
+  </defs>
+  <g stroke="#1f1c4d" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+    <g transform="rotate(-9 140 180)">
+      <rect x="51" y="94" width="229" height="193" rx="18" fill="#1f1c4d"/>
+      <rect x="41" y="83" width="229" height="193" rx="18" fill="#ffffff"/>
+      <path d="M41 126v-25q0-18 18-18h193q18 0 18 18v25Z" fill="#4fe3ec"/>
+      <path d="M62 105h1m17 0h1m17 0h1" stroke-width="10"/>
+      <path d="M65 241h175v19H65z" fill="url(#pb-dots)" stroke="none"/>
+      <path d="m99 163-26 24 26 23m49-47 26 24-26 23m-17-55-18 63" fill="none" stroke-width="11"/>
+    </g>
+    <path d="M227 74q9-50 67-36 37-21 63 17 42 5 31 52 35 33 0 64l-145 1q-36-15-16-53-25-24 0-45Z" fill="#1f1c4d"/>
+    <path d="M255 123v45l-34 10 50 42 55-42-32-14 3-44Z" fill="#ffd0b0"/>
+    <path d="M232 80q-17 72 26 77 30 4 46-29 26 0 20-21-4-12-19-4l-3 9-10-37q-26 19-60 5Z" fill="#ffd0b0"/>
+    <path d="M247 103v3m29-5v3" stroke-width="8"/>
+    <path d="M251 126q10 9 18-3" fill="none" stroke-width="4"/>
+    <circle cx="284" cy="118" r="6" fill="#ff9cc8" stroke="none"/>
+    <path d="M204 292l-9-82q-2-29 50-42 22 36 59 0 56 6 76 60l17 64Z" fill="#8f5cff"/>
+    <path d="m333 201 25 61m-121-51 8 37" fill="none"/>
+    <path d="M186 294 152 203q-4-12 9-12h124q10 0 13 10l32 93Z" fill="#1f1c4d"/>
+    <path d="m176 289-33-91q-4-12 9-12h124q10 0 13 10l32 93Z" fill="#ff5fa8"/>
+    <path d="m228 210-22 31h19l-5 25 30-36h-21l8-20Z" fill="#ffe36e" stroke-width="4"/>
+    <rect x="126" y="288" width="280" height="19" rx="9" fill="#fff4d8"/>
+    <g transform="rotate(12 387 138)">
+      <rect x="349" y="104" width="92" height="85" rx="19" fill="#1f1c4d"/>
+      <rect x="341" y="96" width="92" height="85" rx="19" fill="#34e2c4"/>
+      <path d="m363 137 16 17 32-35" fill="none" stroke-width="11"/>
+    </g>
+    <path d="m166 22-27 40 22-2-7 32 41-50-24 4 10-24Z" fill="#ffe36e" stroke-width="5"/>
+    <path d="m68 40 3 12 13 4-13 4-3 12-4-12-13-4 13-4Zm353 177 5 16 17 5-17 5-5 16-5-16-17-5 17-5Z" fill="#b9f14d" stroke-width="4"/>
+  </g>
 </svg>

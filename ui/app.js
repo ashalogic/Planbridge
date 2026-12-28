@@ -67,6 +67,80 @@
   for (const button of document.querySelectorAll("[data-copy]")) {
     button.onclick = () => action("copy_value", { kind: button.dataset.copy }, button.dataset.copy === "base-url" ? "Base URL copied" : "Local key copied");
   }
+  const updateButton = $("version");
+  const day = 24 * 60 * 60 * 1000;
+  let availableVersion = null;
+  let currentVersion = "";
+  let updating = false;
+  let confirmUntil = 0;
+
+  function showUpdateState() {
+    updateButton.disabled = updating;
+    updateButton.classList.toggle("available", Boolean(availableVersion));
+    updateButton.textContent = availableVersion
+      ? `Update to ${availableVersion}`
+      : `Check updates ${currentVersion}`;
+    updateButton.title = availableVersion ? "Install update and restart" : "Check for updates";
+  }
+
+  async function checkUpdates(manual) {
+    if (updating || (!manual && availableVersion)) return;
+    const elapsed = Date.now() - Number(localStorage.getItem("updateCheckedAt"));
+    if (!manual && elapsed >= 0 && elapsed < day) return;
+    updating = true;
+    updateButton.disabled = true;
+    if (manual) updateButton.textContent = "Checking…";
+    try {
+      localStorage.setItem("updateCheckedAt", String(Date.now()));
+      availableVersion = await invoke("check_update");
+      if (availableVersion) {
+        localStorage.removeItem("updateCheckedAt");
+      } else {
+        if (manual) notice("PlanBridge is up to date.");
+      }
+    } catch (error) {
+      if (manual) notice(String(error), true);
+    } finally {
+      updating = false;
+      showUpdateState();
+    }
+  }
+
+  updateButton.onclick = async () => {
+    if (updating) return;
+    if (!availableVersion) return checkUpdates(true);
+    if (Date.now() >= confirmUntil) {
+      confirmUntil = Date.now() + 5500;
+      notice("Restarting interrupts active requests. Click again to install.");
+      updateButton.textContent = "Install & restart";
+      setTimeout(() => {
+        if (!updating && Date.now() >= confirmUntil) showUpdateState();
+      }, 5600);
+      return;
+    }
+    confirmUntil = 0;
+    updating = true;
+    updateButton.disabled = true;
+    updateButton.textContent = "Installing…";
+    try {
+      await invoke("install_update", { version: availableVersion });
+    } catch (error) {
+      notice(String(error), true);
+      availableVersion = null;
+      updating = false;
+      showUpdateState();
+    }
+  };
+
+  if (api) {
+    window.__TAURI__.app.getVersion().then(version => {
+      currentVersion = `· v${version}`;
+      if (!updating) showUpdateState();
+    });
+    checkUpdates(false);
+    setInterval(() => checkUpdates(false), day);
+    window.addEventListener("focus", () => checkUpdates(false));
+  }
   refresh();
   setInterval(refresh, 1200);
 })();

@@ -6,3 +6,28 @@ header[data-tauri-drag-region]{cursor:move;user-select:none}
 @media (prefers-reduced-motion: reduce) {
   .primary { transition: none; }
 }
+
+:root { color: #1f1c4d; }
+.panel { padding: 16px 20px 12px; }
+header { margin-bottom: 8px; }
+.brand { gap: 9px; }
+h1 { font-weight: 750; font-size: 16px; }
+.welcome { padding: 0; }
+.illustration { width: 100%; background: #f4f1ff; border-radius: 16px; }
+h2 { margin: 15px 0 6px; font-size: 21px; }
+p { line-height: 1.45; color: #57566e; margin-bottom: 14px; }
+.primary { background: #302868; border-color: #302868; border-radius: 11px; }
+.primary:hover { background: #4936a3; }
+.connected { padding-top: 6px; }
+.account { background: #f4f1ff; border-radius: 14px; padding: 14px 10px; margin-bottom: 21px; }
+.status-icon { background: white; }
+.account-text small, .connected label { color: #55536d; }
+.field { background: #fafaff; border-color: #dddbee; border-radius: 10px; }
+.field:focus-within { border-color: #6844d8; }
+.field input { color: #1f1c4d; font-size: 12px; }
+.subtle { color: #504b74; }
+#toggle { color: #48309b; background: #f0ecff; font-weight: 600; }
+footer { color: #5a586e; padding-top: 6px; gap: 4px; }
+#version { font-size: 10.5px; }
+#version.available { background: #302868; color: white; font-weight: 600; }
+#feedback { flex-shrink: 0; }
